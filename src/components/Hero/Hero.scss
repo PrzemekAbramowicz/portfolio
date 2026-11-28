@@ -201,6 +201,18 @@
     .hero__pretitle, .hero__actions { justify-content: center; }
     .hero__subtitle { margin-inline: auto; }
     .hero__footer { flex-direction: column; gap: 2px; padding: 14px 0 8px; }
+
+    .hero__actions .button--secondary {
+        border-color: #a28ccf;
+        background: #332b4a;
+
+        svg { color: var(--accent-bright); }
+
+        &:is(:hover, :active) {
+            border-color: var(--accent);
+            background: #45365f;
+        }
+    }
 }
 
 @media (max-width: 420px) {

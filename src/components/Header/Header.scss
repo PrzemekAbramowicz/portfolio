@@ -138,6 +138,8 @@
                 border-radius: 8px;
                 padding-inline: 17px;
                 color: var(--text);
+
+                .nav-link-label::after { content: none; }
                 &:hover, &[aria-current] { border-color: var(--accent); color: var(--accent); }
             }
         }
