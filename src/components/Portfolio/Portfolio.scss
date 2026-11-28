@@ -99,7 +99,6 @@
     &__scene {
         position: relative;
         width: 85%;
-        transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
         transform-style: preserve-3d;
         transition: transform .3s ease-out;
         pointer-events: none;
@@ -112,7 +111,6 @@
         border-radius: 8px;
         background: #171a29;
         box-shadow: 0 16px 28px #07091091;
-        transform: translateZ(18px);
     }
 
     &__chrome {
@@ -126,14 +124,28 @@
         i { width: 4px; aspect-ratio: 1; border-radius: 50%; background: #adaac3; }
     }
 
-    &__img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 1.85;
-        object-fit: cover;
-        object-position: top;
+    &__screen {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
         background: #11121a;
     }
+
+    &__screen-fill, &__img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__screen-fill {
+        object-fit: cover;
+        filter: blur(12px) saturate(.85) brightness(.85);
+        transform: scale(1.12);
+    }
+
+    &__img { object-fit: contain; }
 
     &__info { display: flex; flex: 1; flex-direction: column; padding: clamp(17px, 2vw, 28px); }
     &__type { margin-bottom: 9px; color: var(--accent); font-size: 12px; font-weight: 600; }
@@ -164,15 +176,22 @@
     }
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .portfolio__visual:hover .portfolio__scene {
+        transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    }
+}
+
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-        .portfolio__item:not(.portfolio__item--featured) .portfolio__frame {
-            animation: project-drift linear both;
+        .portfolio__item:not(.portfolio__item--featured) .portfolio__visual::before {
+            inset-block: -9px;
+            animation: project-grid-drift linear both;
             animation-timeline: view();
             animation-range: entry 0% exit 100%;
         }
 
-        @keyframes project-drift {
+        @keyframes project-grid-drift {
             from { translate: 0 9px; }
             to { translate: 0 -9px; }
         }
@@ -283,6 +302,7 @@
         border: 0;
         border-radius: 8px;
         background: none;
+        perspective: 1150px;
 
         &::before { content: none; }
     }
@@ -295,7 +315,9 @@
     }
     .portfolio__chrome { height: 23px; padding-inline: 11px; }
     .portfolio__chrome i { width: 5px; }
-    .portfolio__img { aspect-ratio: 1.72; }
+    .portfolio__screen { aspect-ratio: auto; }
+    .portfolio__screen-fill { display: none; }
+    .portfolio__img { position: static; height: auto; max-height: min(46svh, 470px); }
 
     .portfolio__showcase-wipe {
         position: absolute;
@@ -363,7 +385,6 @@
 
 @media (max-width: 620px) {
     .portfolio__list, .portfolio__showcase-deck { grid-template-columns: minmax(0, 1fr); }
-    .portfolio__visual { aspect-ratio: 1.65; }
 }
 
 @media (max-width: 370px) {

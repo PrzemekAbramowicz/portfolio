@@ -2,6 +2,7 @@
 // category: 'personal' (moje projekty) lub 'client' (projekty klientów).
 // github, live, description, type i accent są opcjonalne.
 // Ustaw featured: true, aby przenieść projekt do wyróżnionych kart.
+// Wariant imgSrc2x ma dwukrotne wymiary względem imgWidth i imgHeight.
 export const projectCategories = [
     { id: 'all', label: 'Wszystkie' },
     { id: 'personal', label: 'Moje projekty' },
@@ -17,6 +18,8 @@ export const projects = [
         description: 'Panel do porządkowania plików z podglądem wykorzystanego miejsca.',
         accent: '#533e82',
         imgSrc: 'img/storvi.png',
+        imgWidth: 1107,
+        imgHeight: 810,
         github: 'https://github.com/PrzemekAbramowicz/Storvi',
         live: 'https://storvi.netlify.app/',
     },
@@ -28,6 +31,8 @@ export const projects = [
         description: 'Interfejs do odkrywania filmów i przeglądania informacji o tytułach.',
         accent: '#744346',
         imgSrc: 'img/movie-app.png',
+        imgWidth: 1011,
+        imgHeight: 683,
         github: 'https://github.com/PrzemekAbramowicz/Movie-app',
         live: 'https://dev-movie-app.netlify.app/',
     },
@@ -39,6 +44,8 @@ export const projects = [
         description: 'Strona prezentująca koncepcję produktu opartego na AI.',
         accent: '#604b8c',
         imgSrc: 'img/brainwave.png',
+        imgWidth: 1838,
+        imgHeight: 898,
         github: 'https://github.com/PrzemekAbramowicz/Brainwave',
         live: 'https://brainwave-six-phi.vercel.app/',
     },
@@ -50,6 +57,8 @@ export const projects = [
         description: 'Panel do przeglądania i porządkowania danych klientów.',
         accent: '#4c617f',
         imgSrc: 'img/clients-crm.png',
+        imgWidth: 1890,
+        imgHeight: 904,
         github: 'https://github.com/PrzemekAbramowicz/Clients-CRM',
         live: 'https://clients-crm-opal.vercel.app/',
     },
@@ -61,6 +70,8 @@ export const projects = [
         description: 'Wizytówka restauracji z prezentacją menu i oferty.',
         accent: '#6c493d',
         imgSrc: 'img/great-evening.png',
+        imgWidth: 1500,
+        imgHeight: 897,
         github: 'https://github.com/PrzemekAbramowicz/great-evening/',
         live: 'https://przemekabramowicz.github.io/great-evening/',
     },
@@ -73,6 +84,8 @@ export const projects = [
         accent: '#765247',
         featured: true,
         imgSrc: 'img/sklep-notte.png',
+        imgWidth: 1801,
+        imgHeight: 907,
         live: 'https://sklep.notte.pl/',
     },
     {
@@ -83,7 +96,10 @@ export const projects = [
         description: 'Serwis prezentujący ofertę terminali oraz rozwiązań płatniczych dla firm.',
         accent: '#435991',
         featured: true,
-        imgSrc: 'img/planetpay.png',
+        imgSrc: 'img/planetpay-1440.png',
+        imgSrc2x: 'img/planetpay-2880.png',
+        imgWidth: 1440,
+        imgHeight: 810,
         live: 'https://planetpay.pl/',
     },
     {
@@ -91,8 +107,11 @@ export const projects = [
         name: 'ITCARD',
         category: 'client',
         type: 'Projekt klienta · Strona firmowa',
+        description: 'Serwis prezentujący usługi płatnicze oraz outsourcing obsługi kart i bankomatów.',
         accent: '#424e83',
         imgSrc: 'img/itcard.png',
+        imgWidth: 966,
+        imgHeight: 548,
         live: 'https://itcard.pl/',
     },
     {
@@ -103,6 +122,8 @@ export const projects = [
         description: 'Witryna produktu wspierającego bezpieczeństwo w miejscu pracy.',
         accent: '#425f79',
         imgSrc: 'img/safetycloudhub.png',
+        imgWidth: 1587,
+        imgHeight: 943,
         live: 'https://safetycloudhub.com/',
     },
     {
@@ -113,6 +134,8 @@ export const projects = [
         description: 'Serwis marki Animalactin z prezentacją preparatów dla zwierząt.',
         accent: '#526a43',
         imgSrc: 'img/animalactin.png',
+        imgWidth: 1595,
+        imgHeight: 862,
         live: 'https://animalactin.eu/',
     },
 ];

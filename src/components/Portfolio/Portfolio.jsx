@@ -6,14 +6,30 @@ import { tiltHandlers } from '../tilt';
 import { projects, projectCategories } from './projects';
 
 const orderedProjects = [...projects.filter(project => project.featured), ...projects.filter(project => !project.featured)];
+const showcaseImageSizes = '(max-width: 620px) 85vw, (max-width: 1023px) 43vw, (max-height: 719px) 43vw, (max-width: 1540px) 70vw, 1080px';
 
-const renderProject = ({ id, name, category, imgSrc, description, type, accent, featured, live, github }) => {
+const renderProject = ({ id, name, category, imgSrc, imgSrc2x, imgWidth, imgHeight, description, type, accent, featured, live, github }) => {
     const href = live || github;
+    const imageUrl = `${import.meta.env.BASE_URL}${imgSrc}`;
+    const imageSources = imgSrc2x ? `${imageUrl} ${imgWidth}w, ${import.meta.env.BASE_URL}${imgSrc2x} ${imgWidth * 2}w` : undefined;
+    const imageProps = {
+        src: imageUrl,
+        srcSet: imageSources,
+        sizes: imgSrc2x ? showcaseImageSizes : undefined,
+        width: imgWidth,
+        height: imgHeight,
+        alt: '',
+        loading: 'lazy',
+        decoding: 'async',
+    };
     const visual = (
         <div className='portfolio__scene'>
             <div className='portfolio__frame'>
                 <span className='portfolio__chrome' aria-hidden='true'><i /><i /><i /></span>
-                <img className='portfolio__img' src={`${import.meta.env.BASE_URL}${imgSrc}`} alt='' loading='lazy' decoding='async' />
+                <div className='portfolio__screen'>
+                    <img className='portfolio__screen-fill' {...imageProps} aria-hidden='true' />
+                    <img className='portfolio__img' {...imageProps} />
+                </div>
             </div>
         </div>
     );

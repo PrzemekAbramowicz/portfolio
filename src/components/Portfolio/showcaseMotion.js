@@ -50,13 +50,12 @@ function createPinnedShowcase(root, stage, slides) {
 
     root.classList.add('portfolio__showcase--cinematic');
     showSlide(0);
-    gsap.set([first.frame, second.frame], { transformPerspective: 1150 });
     gsap.set(slides[1], { clipPath: closedPanel });
 
     const cut = 1.2;
     const switchAt = cut + .48;
     const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
+        defaults: { ease: 'none', force3D: false },
         onUpdate() { showSlide(this.time() >= switchAt ? 1 : 0); },
         scrollTrigger: {
             trigger: stage,
@@ -107,9 +106,10 @@ export function mountShowcaseMotion(root) {
             const { frame } = getLayers(slide);
             const direction = index === 0 ? -1 : 1;
             gsap.fromTo(frame,
-                { xPercent: 12 * direction, y: 22, rotationY: -18 * direction, rotationZ: 4 * direction, scale: .88, opacity: .57, transformPerspective: 850 },
+                { xPercent: 12 * direction, y: 22, rotationY: -18 * direction, rotationZ: 4 * direction, scale: .88, opacity: .57 },
                 {
                     xPercent: 0, y: 0, rotationY: 0, rotationZ: 0, scale: 1, opacity: 1,
+                    force3D: false,
                     ease: 'power1.out',
                     scrollTrigger: {
                         trigger: slide.querySelector('.portfolio__visual'),
