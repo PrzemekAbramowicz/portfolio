@@ -35,9 +35,11 @@ const renderProject = ({ id, name, category, imgSrc, imgSrc2x, imgWidth, imgHeig
     );
 
     return (
-        <article className={`portfolio__item${featured ? ' portfolio__item--featured' : ''}`} key={id} id={`project-${id}`} data-reveal='depth' style={{ '--project-tint': accent }}>
+        <article className={`portfolio__item${featured ? ' portfolio__item--featured' : ''}`} key={id} id={`project-${id}`}
+            data-reveal='depth' style={{ '--project-tint': accent }} {...(featured ? {} : tiltHandlers)}>
             {href ? (
-                <a className='portfolio__visual' href={href} target='_blank' rel='noopener noreferrer' aria-label={`${live ? 'Otwórz stronę' : 'Otwórz kod projektu'} ${name} (nowa karta)`} {...tiltHandlers}>
+                <a className='portfolio__visual' href={href} target='_blank' rel='noopener noreferrer'
+                    aria-label={`${live ? 'Otwórz stronę' : 'Otwórz kod projektu'} ${name} (nowa karta)`} {...(featured ? tiltHandlers : {})}>
                     {visual}
                 </a>
             ) : <div className='portfolio__visual'>{visual}</div>}
