@@ -1,62 +1,39 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDownload } from '@fortawesome/free-solid-svg-icons';
-import { faLinkedinIn, faGithub } from '@fortawesome/free-brands-svg-icons';
+import { faArrowDown, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faGithub, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
+import { tiltHandlers } from '../tilt';
 
-const Hero = () => {
-    const socialLinks = [
-        {
-            href: '#contact',
-            label: 'Kontakt',
-            download: false,
-        },
-        {
-            href: 'https://www.linkedin.com/in/przemysław-abramowicz-11408b245/',
-            icon: faLinkedinIn,
-            external: true,
-        },
-        {
-            href: 'https://github.com/PrzemekAbramowicz',
-            icon: faGithub,
-            external: true,
-        },
-    ];
-
-    return (
-        <section className='hero'>
-            <div className='hero__wrapper container'>
-                <div className='hero__content-box'>
-                    <p className='hero__pretitle'>Cześć jestem Przemek</p>
-                    <h1 className='hero__title text-gradient'>Frontend Developer</h1>
-                    <div className='hero__img hero__img--mobile'>
-                        <img src='img/portfolio_img3.png' alt='Przemek Abramowicz' />
-                    </div>
-                    <p className='hero__subtitle'>
-                        Jestem zapalonym i pełnym pasji frontendowcem. Posiadam solidną wiedzę w&nbsp;zakresie budowania
-                        responsywnych stron internetowych oraz doświadczenie w pracy z&nbsp;różnymi bibliotekami i
-                        frameworkami.
-                    </p>
-                    <ul className='hero__icons'>
-                        {socialLinks.map(({ href, label, icon, download, external }, index) => (
-                            <li key={index} className={`hero__icons-icon ${label ? 'hero__icons-icon--cv' : ''}`}>
-                                <a
-                                    href={href}
-                                    download={download}
-                                    target={external ? '_blank' : '_self'}
-                                    rel='noopener noreferrer'
-                                >
-                                    {label && `${label} `}
-                                    <FontAwesomeIcon icon={icon} />
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className='hero__img hero__img--desktop'>
-                    <img src='img/portfolio_img3.png' alt='Przemysław Abramowicz' />
+const Hero = () => (
+    <section className='hero' aria-labelledby='hero-title'>
+        <div className='hero__wrapper container'>
+            <div className='hero__content' data-reveal>
+                <p className='hero__pretitle'>Przemysław Abramowicz <span>Frontend Developer</span></p>
+                <h1 id='hero-title' className='hero__title'>Strony, które <em>robią wrażenie.</em></h1>
+                <p className='hero__subtitle'>Tworzę strony firmowe, sklepy internetowe i aplikacje webowe. Pomagam przełożyć pomysł lub gotowy projekt graficzny na stronę, z której wygodnie korzysta się na każdym ekranie.</p>
+                <div className='hero__actions'>
+                    <a className='button button--primary' href='#contact'>Omówmy projekt <FontAwesomeIcon icon={faArrowRight} /></a>
+                    <a className='button button--secondary' href='#portfolio'>Zobacz realizacje <FontAwesomeIcon icon={faArrowDown} /></a>
                 </div>
             </div>
-        </section>
-    );
-};
+            <div className='hero__visual' data-reveal='depth' {...tiltHandlers}>
+                <div className='hero__scene'>
+                    <span className='hero__orbit hero__orbit--back' aria-hidden='true' />
+                    <span className='hero__orbit hero__orbit--front' aria-hidden='true' />
+                    <figure className='hero__portrait'>
+                        <img src={`${import.meta.env.BASE_URL}img/portfolio-portrait.webp`} alt='Przemysław Abramowicz' width='840' height='1120' fetchPriority='high' />
+                    </figure>
+                    <span className='hero__flare' aria-hidden='true' />
+                </div>
+            </div>
+            <div className='hero__footer'>
+                <p>Warszawa · współpraca zdalna</p>
+                <div className='hero__socials'>
+                    <a href='https://github.com/PrzemekAbramowicz' target='_blank' rel='noopener noreferrer' aria-label='GitHub (nowa karta)'><FontAwesomeIcon icon={faGithub} /></a>
+                    <a href='https://www.linkedin.com/in/przemysław-abramowicz-11408b245/' target='_blank' rel='noopener noreferrer' aria-label='LinkedIn (nowa karta)'><FontAwesomeIcon icon={faLinkedinIn} /></a>
+                </div>
+            </div>
+        </div>
+    </section>
+);
 
 export default Hero;

@@ -1,8 +1,7 @@
-@import './Colors.scss';
 /* Box sizing reset */
 * {
 	scrollbar-width: thin;
-	scrollbar-color: $primary $secondary;
+	scrollbar-color: #77758d var(--background-deep);
 }
 
 *,

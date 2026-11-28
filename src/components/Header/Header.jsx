@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import Logo from '../Logo/Logo';
 
 const items = [
-    { label: 'Portfolio', href: 'portfolio' },
-    { label: 'Umiejętności', href: 'skills' },
+    { label: 'Realizacje', href: 'portfolio' },
+    { label: 'Współpraca', href: 'skills' },
     { label: 'Kontakt', href: 'contact' },
 ];
 
@@ -11,6 +13,7 @@ const Header = () => {
     const [menuActive, setMenuActive] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState('');
+    const logoRef = useRef(null);
     const burgerRef = useRef(null);
     const navRef = useRef(null);
 
@@ -23,7 +26,7 @@ const Header = () => {
             }
             setActiveSection(current);
         };
-        const desktop = window.matchMedia('(min-width: 1024px)');
+        const desktop = window.matchMedia('(min-width: 860px)');
         const closeOnDesktop = () => { if (desktop.matches) setMenuActive(false); };
         update();
         window.addEventListener('scroll', update, { passive: true });
@@ -43,14 +46,15 @@ const Header = () => {
         const background = [...document.getElementById('root').children].filter(element => element.tagName !== 'HEADER');
         const previousInert = background.map(element => element.inert);
         background.forEach(element => { element.inert = true; });
-        navRef.current.querySelector('a')?.focus();
+        const links = [...navRef.current.querySelectorAll('a')];
+        const controls = [logoRef.current, burgerRef.current, ...links];
+        links[0]?.focus();
         const handleKey = (event) => {
             if (event.key === 'Escape') {
                 setMenuActive(false);
                 burgerRef.current.focus();
             }
             if (event.key === 'Tab') {
-                const controls = [burgerRef.current, ...navRef.current.querySelectorAll('a')];
                 const index = controls.indexOf(document.activeElement);
                 if (event.shiftKey && index <= 0) {
                     event.preventDefault();
@@ -77,10 +81,10 @@ const Header = () => {
     return (
         <header className={`header ${scrolled ? 'header--scrolled' : ''} ${menuActive ? 'header--menu-open' : ''}`}>
             <div className='header__wrapper container'>
-                <a className='header__logo' href='#' aria-label='Abramowicz.dev — strona główna'>
+                <a ref={logoRef} className='header__logo' href='#' aria-label='Abramowicz.dev — strona główna' onClick={closeMenu}>
                     <Logo />
                 </a>
-                <a className='header__hireme' href='#contact'>Porozmawiajmy</a>
+                <a className='header__hireme button button--primary' href='#contact'>Porozmawiajmy</a>
                 <button ref={burgerRef} className={`hamburger ${menuActive ? 'is-active' : ''}`} type='button'
                     aria-label={menuActive ? 'Zamknij menu' : 'Otwórz menu'} aria-expanded={menuActive}
                     aria-controls='main-menu' onClick={() => setMenuActive(value => !value)}>
@@ -92,7 +96,8 @@ const Header = () => {
                             <li key={item.href} className='menu__item'>
                                 <a className='menu__item-link' href={`#${item.href}`}
                                     aria-current={activeSection === item.href ? 'location' : undefined} onClick={closeMenu}>
-                                    {item.label}
+                                    <span className='nav-link-label'>{item.label}</span>
+                                    <FontAwesomeIcon icon={faArrowRight} className='menu__arrow' aria-hidden='true' />
                                 </a>
                             </li>
                         ))}
