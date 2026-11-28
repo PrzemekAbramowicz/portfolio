@@ -58,30 +58,30 @@ const renderProject = ({ id, name, category, imgSrc, imgSrc2x, imgWidth, imgHeig
 
 const Portfolio = () => {
     const [activeCategory, setActiveCategory] = useState('all');
-    const showcaseRef = useRef(null);
-    const showcaseMotion = useRef(null);
+    const projectListRef = useRef(null);
+    const portfolioMotion = useRef(null);
     const visibleProjects = orderedProjects.filter(project => activeCategory === 'all' || project.category === activeCategory);
     const featuredProjects = visibleProjects.filter(project => project.featured);
     const showPairedProjects = featuredProjects.length === 2;
     const gridProjects = showPairedProjects ? visibleProjects.filter(project => !project.featured) : visibleProjects;
 
     useEffect(() => {
-        const showcase = showcaseRef.current;
-        if (!showPairedProjects || !showcase) return;
+        const list = projectListRef.current;
+        if (!list) return;
 
         let cancelled = false;
-        import('./showcaseMotion').then(({ mountShowcaseMotion }) => {
-            if (!cancelled) showcaseMotion.current = mountShowcaseMotion(showcase);
+        import('./showcaseMotion').then(({ mountPortfolioMotion }) => {
+            if (!cancelled) portfolioMotion.current = mountPortfolioMotion(list);
         }, () => {
             // Keep the default project grid if the animation chunk fails to load.
         });
 
         return () => {
             cancelled = true;
-            showcaseMotion.current?.destroy();
-            showcaseMotion.current = null;
+            portfolioMotion.current?.destroy();
+            portfolioMotion.current = null;
         };
-    }, [showPairedProjects]);
+    }, [activeCategory]);
 
     return (
         <section className='portfolio' id='portfolio' aria-labelledby='portfolio-title'>
@@ -109,9 +109,9 @@ const Portfolio = () => {
                     </div>
                     <span className='portfolio__status' role='status'>Liczba projektów: {visibleProjects.length}</span>
                 </div>
-                <div className='portfolio__list' id='portfolio-projects'>
+                <div className='portfolio__list' id='portfolio-projects' ref={projectListRef}>
                     {showPairedProjects && (
-                        <div className='portfolio__showcase' ref={showcaseRef}>
+                        <div className='portfolio__showcase'>
                             <div className='portfolio__showcase-stage'>
                                 <div className='portfolio__showcase-deck'>
                                     {featuredProjects.map(renderProject)}
@@ -121,7 +121,7 @@ const Portfolio = () => {
                                     <div className='portfolio__showcase-buttons' role='group' aria-label='Wybierz wyróżniony projekt'>
                                         {featuredProjects.map((project, index) => (
                                             <button className='portfolio__showcase-button' type='button' key={project.id} aria-controls={`project-${project.id}`}
-                                                onClick={() => showcaseMotion.current?.goToProject(index)}>{project.name}</button>
+                                                onClick={() => portfolioMotion.current?.goToProject(index)}>{project.name}</button>
                                         ))}
                                     </div>
                                     <span className='portfolio__showcase-track' aria-hidden='true'>

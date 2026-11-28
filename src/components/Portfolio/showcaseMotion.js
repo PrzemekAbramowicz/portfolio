@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const desktopQuery = '(min-width: 1024px) and (min-height: 720px)';
+const mobileQuery = '(width < 1024px)';
 const motionQuery = '(prefers-reduced-motion: no-preference)';
 const openPanel = 'polygon(0% 0%, 100% 0%, 100% 100%, -20% 100%)';
 const closedPanel = 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)';
@@ -84,38 +85,46 @@ function createPinnedShowcase(root, stage, slides) {
     return timeline;
 }
 
-export function mountShowcaseMotion(root) {
-    const stage = root.querySelector('.portfolio__showcase-stage');
-    const slides = [...stage.querySelectorAll('.portfolio__item--featured')];
-    const media = gsap.matchMedia(root);
+export function mountPortfolioMotion(list) {
+    const showcase = list.querySelector('.portfolio__showcase');
+    const stage = showcase?.querySelector('.portfolio__showcase-stage');
+    const slides = stage ? [...stage.querySelectorAll('.portfolio__item--featured')] : [];
+    const media = gsap.matchMedia(list);
     let timeline;
 
-    media.add({ desktop: desktopQuery, motion: motionQuery }, ({ conditions }) => {
-        if (!conditions.motion) return;
+    media.add({ desktop: desktopQuery, mobile: mobileQuery, motion: motionQuery }, ({ conditions }) => {
+        const { desktop, mobile, motion } = conditions;
+        if (!motion) return;
 
-        if (conditions.desktop) {
-            timeline = createPinnedShowcase(root, stage, slides);
+        if (desktop) {
+            if (!stage) return;
+
+            timeline = createPinnedShowcase(showcase, stage, slides);
             return () => {
                 timeline = undefined;
-                root.classList.remove('portfolio__showcase--cinematic');
+                showcase.classList.remove('portfolio__showcase--cinematic');
                 slides.forEach(slide => { slide.inert = false; });
             };
         }
 
-        slides.forEach((slide, index) => {
-            const { frame } = getLayers(slide);
-            const direction = index === 0 ? -1 : 1;
+        const cards = mobile ? [...list.querySelectorAll('.portfolio__item')] : slides;
+        const scrollTiming = mobile
+            ? { start: 'top 68%', toggleActions: 'play none none reverse' }
+            : { start: 'top 96%', end: 'top 56%', scrub: true };
+
+        cards.forEach((card, index) => {
+            const frame = card.querySelector('.portfolio__frame');
+            const direction = index % 2 === 0 ? -1 : 1;
             gsap.fromTo(frame,
-                { xPercent: 12 * direction, y: 22, rotationY: -18 * direction, rotationZ: 4 * direction, scale: .88, opacity: .57 },
+                { xPercent: (mobile ? 16 : 12) * direction, y: mobile ? 30 : 22, rotationY: -18 * direction, rotationZ: 4 * direction, scale: .88, opacity: mobile ? .46 : .57 },
                 {
                     xPercent: 0, y: 0, rotationY: 0, rotationZ: 0, scale: 1, opacity: 1,
                     force3D: false,
-                    ease: 'power1.out',
+                    duration: .72,
+                    ease: mobile ? 'power2.out' : 'power1.out',
                     scrollTrigger: {
-                        trigger: slide.querySelector('.portfolio__visual'),
-                        start: 'top 96%',
-                        end: 'top 56%',
-                        scrub: true,
+                        trigger: card.querySelector('.portfolio__visual'),
+                        ...scrollTiming,
                     },
                 });
         });
