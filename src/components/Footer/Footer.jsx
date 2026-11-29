@@ -15,7 +15,12 @@ const Footer = () => {
                     </li>
                     <li className='footer__item'>
                         <a className='footer__item-link' href='#skills'>
-                            <span className='nav-link-label'>Współpraca</span>
+                            <span className='nav-link-label'>Oferta</span>
+                        </a>
+                    </li>
+                    <li className='footer__item'>
+                        <a className='footer__item-link' href='#proces'>
+                            <span className='nav-link-label'>Proces</span>
                         </a>
                     </li>
                     <li className='footer__item'>

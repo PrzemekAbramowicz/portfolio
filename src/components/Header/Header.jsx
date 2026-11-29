@@ -5,7 +5,8 @@ import Logo from '../Logo/Logo';
 
 const items = [
     { label: 'Realizacje', href: 'portfolio' },
-    { label: 'Współpraca', href: 'skills' },
+    { label: 'Oferta', href: 'skills' },
+    { label: 'Proces', href: 'proces' },
     { label: 'Kontakt', href: 'contact' },
 ];
 

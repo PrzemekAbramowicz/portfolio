@@ -6,9 +6,26 @@ import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import Portfolio from './components/Portfolio/Portfolio';
 import Skills from './components/Skills/Skills';
+import Process from './components/Process/Process';
 
 function App() {
     const mainRef = useRef(null);
+
+    useEffect(() => {
+        let cancelled = false;
+        let dispose;
+
+        import('./motion/pageScroll').then(({ mountPageScroll }) => {
+            if (!cancelled) dispose = mountPageScroll();
+        }, () => {
+            // Keep native scrolling if the enhancement fails to load.
+        });
+
+        return () => {
+            cancelled = true;
+            dispose?.();
+        };
+    }, []);
 
     useEffect(() => {
         const main = mainRef.current;
@@ -55,6 +72,7 @@ function App() {
                 <Hero />
                 <Portfolio />
                 <Skills />
+                <Process />
                 <Contact />
             </main>
             <Footer />

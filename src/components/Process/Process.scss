@@ -1,0 +1,154 @@
+.process {
+    --process-number-size: 3rem;
+    --process-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    --process-line: #c3afff32;
+
+    padding: var(--section-space) var(--gutter);
+    border-top: 1px solid var(--line);
+    background: radial-gradient(ellipse 110% 45rem at top left, #26233d, transparent), var(--background);
+
+    &__stage {
+        position: relative;
+        isolation: isolate;
+    }
+
+    &__spotlight { display: none; }
+
+    &__steps {
+        display: grid;
+        gap: var(--process-gap);
+    }
+
+    &__step {
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--process-number-size) minmax(0, 1fr);
+        align-items: start;
+        gap: .875rem;
+    }
+
+    &__card {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        padding: clamp(1rem, 1.7vw, 1.5rem);
+        border: 1px solid #c3afff37;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #272942, var(--surface) 82%);
+        box-shadow: 0 12px 30px #08091034;
+
+        h3 {
+            margin-bottom: .5rem;
+            font: 600 clamp(1.125rem, 1.65vw, 1.375rem)/1.25 var(--display-font);
+            letter-spacing: -.04em;
+            text-wrap: balance;
+        }
+
+        p {
+            max-width: 48ch;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+    }
+
+    &__sheen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 20%, #c3afff2a 48%, transparent 72%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__marker {
+        position: relative;
+        width: var(--process-number-size);
+        aspect-ratio: 1;
+    }
+
+    &__number,
+    &__pulse {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+    }
+
+    &__number {
+        display: grid;
+        place-items: center;
+        border: 1px solid #c3afff78;
+        background: radial-gradient(circle at 42% 24%, #41365c, var(--surface-raised) 75%);
+        color: var(--accent-bright);
+        font: 600 1rem/1 var(--display-font);
+    }
+
+    &__pulse {
+        border: 1px solid var(--accent);
+        box-shadow: 0 0 12px #c3afff85, inset 0 0 10px #c3afff55;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__connector {
+        position: absolute;
+        inset-block: calc(var(--process-number-size) + .375rem) calc(.375rem - var(--process-gap));
+        inset-inline-start: calc(var(--process-number-size) / 2);
+        width: 2px;
+        border-radius: 2px;
+        background: var(--process-line);
+        pointer-events: none;
+    }
+
+    &__beam {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(#8c6ded, var(--accent-bright));
+        box-shadow: 0 0 10px #b490ffad;
+        opacity: 0;
+        transform-origin: center top;
+    }
+
+    &__action {
+        margin-top: clamp(1.75rem, 4vw, 3rem);
+    }
+}
+
+@media (max-width: 760px) {
+    .process__action { text-align: center; }
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+    .process { padding-block: clamp(3.25rem, 8vh, 5rem); }
+
+    .process__spotlight {
+        position: absolute;
+        z-index: -1;
+        inset-block: 8% -10%;
+        inset-inline-start: 0;
+        display: block;
+        width: 50%;
+        background: radial-gradient(ellipse, #8e68fa2b, transparent 70%);
+        pointer-events: none;
+    }
+
+    .process__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .process__step {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .process__card { align-self: stretch; }
+
+    .process__connector {
+        inset-block: calc(var(--process-number-size) / 2) auto;
+        inset-inline: calc(var(--process-number-size) + .375rem) calc(.375rem - var(--process-gap));
+        width: auto;
+        height: 2px;
+    }
+
+    .process__beam {
+        background: linear-gradient(90deg, #8c6ded, var(--accent-bright));
+        transform-origin: left center;
+    }
+}
