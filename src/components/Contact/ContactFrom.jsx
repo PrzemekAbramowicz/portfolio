@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react';
 import Swal from 'sweetalert2';
+import { contactEmail } from './contactEmail';
 import { validateContactField } from './validation';
 
-const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
-const isConfigured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint || '');
+const usesHostido = import.meta.env.MODE === 'hostido';
+const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
+const endpoint = usesHostido ? `${import.meta.env.BASE_URL}contact.php` : formspreeEndpoint;
+const isConfigured = usesHostido || /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint || '');
 
 const ContactForm = () => {
     const sending = useRef(false);
@@ -60,7 +63,8 @@ const ContactForm = () => {
                 headers: { Accept: 'application/json' },
                 signal: controller.signal,
             });
-            if (!response.ok) {
+            const accepted = response.ok && (!usesHostido || (await response.json()).ok === true);
+            if (!accepted) {
                 setStatus('error');
                 setFeedback(response.status === 429
                     ? 'Zbyt wiele prób. Poczekaj chwilę lub napisz bezpośrednio na e-mail.'
@@ -100,7 +104,7 @@ const ContactForm = () => {
         <form className='form' noValidate onSubmit={handleSubmit} aria-labelledby='contact-form-title' aria-busy={status === 'sending'}>
             <h3 id='contact-form-title' className='form__title'>Opowiedz mi o swoim pomyśle</h3>
             <p className='form__subtitle'>Napisz, czego potrzebujesz. Wspólnie ustalimy szczegóły.</p>
-            {!isConfigured && <p className='form__notice'>Formularz jest chwilowo niedostępny. Napisz na <a href='mailto:abramowicz.dev@gmail.com'>abramowicz.dev@gmail.com</a>.</p>}
+            {!isConfigured && <p className='form__notice'>Formularz jest chwilowo niedostępny. Napisz na <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>}
             <fieldset disabled={status === 'sending' || !isConfigured}>
                 <div className='form__honeypot' aria-hidden='true'>
                     <label htmlFor='contact-company'>Zostaw to pole puste</label>
@@ -128,7 +132,11 @@ const ContactForm = () => {
                     <textarea id='contact-message' name='message' rows={6} required maxLength={5000} placeholder='Co chcesz stworzyć? Jeśli znasz termin lub budżet, możesz je podać.' {...fieldProps('message')} />
                     {fieldError('message')}
                 </div>
-                <p className='form__privacy'>Wiadomość i podane dane zostaną przekazane przez Formspree w celu kontaktu w sprawie Twojego zapytania.</p>
+                <p className='form__privacy'>
+                    {usesHostido
+                        ? 'Podane dane zostaną użyte do kontaktu w sprawie Twojego zapytania.'
+                        : 'Wiadomość i podane dane zostaną przekazane przez Formspree w celu kontaktu w sprawie Twojego zapytania.'}
+                </p>
                 <button className='form__btn' type='submit' disabled={status === 'sending' || !isConfigured}>
                     <span>{status === 'sending' ? 'Wysyłanie…' : 'Wyślij wiadomość'}</span>
                     {status === 'sending' ? (
