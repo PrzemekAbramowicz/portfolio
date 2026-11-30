@@ -35,7 +35,11 @@ Formularz korzysta z endpointu `https://abramowicz.dev/contact.php`. Hostido wys
 
 Po wyczerpaniu 5 prób z jednego adresu IP w 15 minut lub 60 prób w ciągu 24 godzin formularz zwraca komunikat o limicie. PHP zapisuje liczniki w prywatnym katalogu `portfolio-contact`.
 
-Wersja GitHub Pages korzysta z tego samego endpointu. Przed jej publikacją wdroż na Hostido wersję `contact.php`, która akceptuje żądania z `https://przemekabramowicz.github.io`. Formularz zachowuje wpisane dane po błędzie i czyści je po potwierdzeniu przyjęcia wiadomości.
+Formularz zachowuje wpisane dane po błędzie i czyści je po potwierdzeniu przyjęcia wiadomości.
+
+## Przekierowanie z GitHub Pages
+
+Workflow `Deploy GitHub Pages redirect` publikuje katalog `github-pages` i kieruje użytkowników z `https://przemekabramowicz.github.io/portfolio/` na `https://abramowicz.dev/`. W ustawieniach repozytorium wybierz **Settings → Pages → Build and deployment → Source → GitHub Actions**. Publikacja uruchamia się po pushu do `main` lub ręcznie w zakładce **Actions**. Domenę `abramowicz.dev` nadal obsługuje Hostido.
 
 ## Uruchomienie i kompilacja
 
@@ -45,11 +49,11 @@ Użyj Node.js 22 i `npm ci`. Polecenie `npm run dev` uruchamia serwer Vite wraz 
 | --- | --- | --- |
 | `npm run build:hostido` | `/` | PHP 8.1+ i PHPMailer z prywatnego katalogu `portfolio-contact` |
 | `npm run build` | `/` | `/contact.php` na domenie albo przez lokalny serwer Vite |
-| `npm run build:pages` | `/portfolio/` | Endpoint Hostido na `abramowicz.dev` |
+| `npm run build:pages` (kompilacja pomocnicza) | `/portfolio/` | Endpoint Hostido na `abramowicz.dev` |
 
 Kompilacja generuje katalog `dist` z `index.html`, metadanymi i mapą zawierającą adres strony głównej. Apache na Hostido musi odczytywać `.htaccess` i obsługiwać `mod_rewrite`. Dawne adresy przekierowują kodem 301 do sekcji `#skills`, `#portfolio`, `#formularz` lub `#informacja-o-danych`. Przy wdrożeniu publikuj zawartość gotowego `dist`, łącznie z `.htaccess`. Nieznane adresy są obsługiwane przez `404.html`.
 
-Lokalne `npm run dev` i `npm run preview` z kompilacją pod `/` przekazują wysyłkę formularza do Hostido. Wiadomości z tych podglądów trafiają na skrzynkę `kontakt@abramowicz.dev`. Vite przyjmuje żądania z własnego adresu lokalnego, a Hostido wykonuje walidację i ogranicza liczbę prób. GitHub Pages pozostaje kompilacją pomocniczą z `noindex`, ponieważ canonical wskazuje `https://abramowicz.dev`. Przed publikacją potwierdź, że sekcja informacji o danych przy formularzu opisuje przechowywanie korespondencji, ewentualne logi serwera i faktycznie używanych dostawców.
+Lokalne `npm run dev` i `npm run preview` z kompilacją pod `/` przekazują wysyłkę formularza do Hostido. Wiadomości z tych podglądów trafiają na skrzynkę `kontakt@abramowicz.dev`. Vite przyjmuje żądania z własnego adresu lokalnego, a Hostido wykonuje walidację i ogranicza liczbę prób. Przed publikacją potwierdź, że sekcja informacji o danych przy formularzu opisuje przechowywanie korespondencji, ewentualne logi serwera i faktycznie używanych dostawców.
 
 ## Rozbudowa treści i analityka
 
