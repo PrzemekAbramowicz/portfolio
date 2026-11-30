@@ -1,4 +1,4 @@
-import { gsap } from 'gsap';
+﻿import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,6 +65,7 @@ function createPinnedShowcase(root, stage, slides) {
             pin: true,
             scrub: .5,
             anticipatePin: 1,
+            refreshPriority: 2,
         },
     });
 
@@ -85,58 +86,56 @@ function createPinnedShowcase(root, stage, slides) {
     return timeline;
 }
 
-export function mountPortfolioMotion(list) {
+export function mountPortfolioMotion(list, scrollTo) {
     const showcase = list.querySelector('.portfolio__showcase');
     const stage = showcase?.querySelector('.portfolio__showcase-stage');
     const slides = stage ? [...stage.querySelectorAll('.portfolio__item--featured')] : [];
     const media = gsap.matchMedia(list);
-    let timeline;
 
     media.add({ desktop: desktopQuery, mobile: mobileQuery, motion: motionQuery }, ({ conditions }) => {
         const { desktop, mobile, motion } = conditions;
         if (!motion) return;
 
-        if (desktop) {
-            if (!stage) return;
+        const pinned = desktop && stage && !showcase.hidden && slides.length === 2 && slides.every(slide => !slide.hidden);
+        const timeline = pinned ? createPinnedShowcase(showcase, stage, slides) : undefined;
+        const buttons = pinned ? [...showcase.querySelectorAll('.portfolio__showcase-button')] : [];
+        const chooseProject = event => {
+            const index = buttons.indexOf(event.currentTarget);
+            const label = index === 0 ? 'first-project' : 'second-project';
+            const top = timeline.scrollTrigger.labelToScroll(label);
+            if (!scrollTo(top)) window.scrollTo({ top, behavior: 'smooth' });
+        };
+        buttons.forEach(button => button.addEventListener('click', chooseProject));
 
-            timeline = createPinnedShowcase(showcase, stage, slides);
-            return () => {
-                timeline = undefined;
-                showcase.classList.remove('portfolio__showcase--cinematic');
-                slides.forEach(slide => { slide.inert = false; });
-            };
-        }
-
-        const cards = mobile ? [...list.querySelectorAll('.portfolio__item')] : slides;
-        const scrollTiming = mobile
-            ? { start: 'top 68%', toggleActions: 'play none none reverse' }
-            : { start: 'top 96%', end: 'top 56%', scrub: true };
-
+        const cards = [...list.querySelectorAll('.portfolio__item:not([hidden])')].filter(card => !pinned || !slides.includes(card));
+        const entrances = new Map();
         cards.forEach((card, index) => {
+            if (card.contains(document.activeElement) || card.getBoundingClientRect().bottom <= 0) return;
             const frame = card.querySelector('.portfolio__frame');
+            const copy = card.querySelector('.portfolio__info');
             const direction = index % 2 === 0 ? -1 : 1;
-            gsap.fromTo(frame,
-                { xPercent: (mobile ? 16 : 12) * direction, y: mobile ? 30 : 22, rotationY: -18 * direction, rotationZ: 4 * direction, scale: .88, opacity: mobile ? .46 : .57 },
-                {
-                    xPercent: 0, y: 0, rotationY: 0, rotationZ: 0, scale: 1, opacity: 1,
-                    force3D: false,
-                    duration: .72,
-                    ease: mobile ? 'power2.out' : 'power1.out',
-                    scrollTrigger: {
-                        trigger: card.querySelector('.portfolio__visual'),
-                        ...scrollTiming,
-                    },
-                });
+            gsap.set(frame, { xPercent: (mobile ? 16 : 12) * direction, y: 25, rotationY: -18 * direction, rotationZ: 4 * direction, scale: .9, opacity: .28 });
+            gsap.set(copy, { y: 16, opacity: 0 });
+            const entrance = gsap.timeline({ scrollTrigger: { trigger: card, start: mobile ? 'top 84%' : 'top 92%', once: true } })
+                .to(frame, { xPercent: 0, y: 0, rotationY: 0, rotationZ: 0, scale: 1, opacity: 1, duration: .76, ease: 'power3.out', clearProps: 'opacity,transform' })
+                .to(copy, { y: 0, opacity: 1, duration: .46, ease: 'power2.out', clearProps: 'opacity,transform' }, .13);
+            entrances.set(card, entrance);
         });
+
+        const showFocused = event => entrances.get(event.target.closest('.portfolio__item'))?.progress(1);
+        list.addEventListener('focusin', showFocused);
+        return () => {
+            list.removeEventListener('focusin', showFocused);
+            if (!pinned) return;
+            showcase.classList.remove('portfolio__showcase--cinematic');
+            slides.forEach(slide => { slide.inert = false; });
+            buttons.forEach(button => {
+                button.removeEventListener('click', chooseProject);
+                button.removeAttribute('aria-pressed');
+            });
+            if (buttons.includes(document.activeElement)) slides.find(slide => !slide.hidden)?.focus({ preventScroll: true });
+        };
     });
 
-    return {
-        goToProject(index) {
-            const trigger = timeline?.scrollTrigger;
-            if (!trigger) return;
-            const label = index === 0 ? 'first-project' : 'second-project';
-            window.scrollTo({ top: trigger.labelToScroll(label), behavior: 'smooth' });
-        },
-        destroy() { media.revert(); },
-    };
+    return () => media.revert();
 }

@@ -1,6 +1,6 @@
-.portfolio {
+﻿.portfolio {
     --project-gap: clamp(13px, 2vw, 24px);
-    padding: var(--section-space) var(--gutter);
+    padding-block: var(--space);
     border-top: 1px solid var(--line);
     background: radial-gradient(ellipse 65% 30rem at 82% 0%, #222540, transparent 100%), var(--background);
 
@@ -57,6 +57,7 @@
         border: 1px solid var(--line);
         border-radius: 15px;
         background: var(--surface);
+        text-decoration: none;
 
         &:hover, &:focus-within { border-color: #c3afff6b; }
     }
@@ -159,7 +160,7 @@
         margin-top: auto;
         padding-top: 12px;
 
-        a {
+        > span {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -168,7 +169,6 @@
             font-size: 13px;
             font-weight: 600;
 
-            &:hover { text-decoration: underline; text-underline-offset: 4px; }
         }
 
         .portfolio__live { color: var(--text); }
@@ -177,11 +177,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .portfolio__item--featured .portfolio__visual:hover .portfolio__scene,
-    .portfolio__item:not(.portfolio__item--featured):hover .portfolio__scene {
+    .portfolio__item:hover .portfolio__scene {
         transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     }
 }
+
+.portfolio__item[href] .portfolio__live { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -229,6 +230,8 @@
             linear-gradient(122deg, #10121c 12%, color-mix(in srgb, var(--project-tint) 38%, #10121c));
         box-shadow: none;
         animation: none;
+
+        &:focus-visible { outline-offset: -5px; }
 
         &::before, &::after {
             position: absolute;

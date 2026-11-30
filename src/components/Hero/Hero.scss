@@ -1,4 +1,4 @@
-.hero {
+﻿.hero {
     position: relative;
     isolation: isolate;
     overflow: clip;
@@ -22,6 +22,8 @@
         grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
         align-items: center;
         gap: clamp(22px, 3.4vw, 56px);
+        width: min(100%, 88rem);
+        margin-inline: auto;
         padding: clamp(42px, 6vw, 92px) var(--gutter) 0;
     }
 
@@ -165,10 +167,22 @@
             border: 1px solid transparent;
             border-radius: 8px;
             color: var(--muted);
+            transition: color .2s, border-color .2s;
 
-            &:hover { border-color: var(--line); color: var(--accent); }
+            &::before {
+                width: 1em;
+                height: 1em;
+                background: currentColor;
+                mask: var(--social-icon) center / contain no-repeat;
+                content: '';
+            }
+
+            &:is(:hover, :focus-visible) { border-color: var(--line); color: var(--accent); }
         }
     }
+
+    &__social--github { --social-icon: url('/src/assets/icons/github.svg'); }
+    &__social--linkedin { --social-icon: url('/src/assets/icons/linkedin.svg'); }
 }
 
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
@@ -206,7 +220,7 @@
         border-color: #a28ccf;
         background: #332b4a;
 
-        svg { color: var(--accent-bright); }
+        .button-arrow { color: var(--accent-bright); }
 
         &:is(:hover, :active) {
             border-color: var(--accent);
@@ -218,7 +232,17 @@
 @media (max-width: 420px) {
     .hero__title { font-size: clamp(36px, 10.5vw, 44px); }
     .hero__actions .button { gap: 9px; padding-inline: 13px; font-size: 13px; }
-    .hero__footer { min-height: 58px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero__actions .button-arrow { transition: transform .22s ease-out; }
+    .hero__actions .button:focus-visible .button-arrow { transform: translateX(4px); }
+    .hero__actions .button:focus-visible .button-arrow--down { transform: translateY(4px); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero__actions .button:hover .button-arrow { transform: translateX(4px); }
+    .hero__actions .button:hover .button-arrow--down { transform: translateY(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

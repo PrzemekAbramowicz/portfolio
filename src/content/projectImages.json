@@ -1,0 +1,122 @@
+{
+    "storvi": [
+        [
+            "img/projects/storvi-640.webp",
+            640,
+            468
+        ],
+        [
+            "img/projects/storvi-1107.webp",
+            1107,
+            810
+        ]
+    ],
+    "movie-app": [
+        [
+            "img/projects/movie-app-640.webp",
+            640,
+            432
+        ],
+        [
+            "img/projects/movie-app-1011.webp",
+            1011,
+            683
+        ]
+    ],
+    "brainwave": [
+        [
+            "img/projects/brainwave-640.webp",
+            640,
+            312
+        ],
+        [
+            "img/projects/brainwave-1280.webp",
+            1280,
+            625
+        ]
+    ],
+    "client-crm": [
+        [
+            "img/projects/client-crm-640.webp",
+            640,
+            306
+        ],
+        [
+            "img/projects/client-crm-1280.webp",
+            1280,
+            612
+        ]
+    ],
+    "great-evening": [
+        [
+            "img/projects/great-evening-640.webp",
+            640,
+            382
+        ],
+        [
+            "img/projects/great-evening-1280.webp",
+            1280,
+            765
+        ]
+    ],
+    "sklep-notte": [
+        [
+            "img/projects/sklep-notte-640.webp",
+            640,
+            322
+        ],
+        [
+            "img/projects/sklep-notte-1280.webp",
+            1280,
+            644
+        ]
+    ],
+    "planet-pay": [
+        [
+            "img/projects/planet-pay-640.webp",
+            640,
+            360
+        ],
+        [
+            "img/projects/planet-pay-1280.webp",
+            1280,
+            720
+        ]
+    ],
+    "itcard": [
+        [
+            "img/projects/itcard-640.webp",
+            640,
+            363
+        ],
+        [
+            "img/projects/itcard-966.webp",
+            966,
+            548
+        ]
+    ],
+    "safety-cloud-hub": [
+        [
+            "img/projects/safety-cloud-hub-640.webp",
+            640,
+            380
+        ],
+        [
+            "img/projects/safety-cloud-hub-1280.webp",
+            1280,
+            760
+        ]
+    ],
+    "animalactin": [
+        [
+            "img/projects/animalactin-640.webp",
+            640,
+            345
+        ],
+        [
+            "img/projects/animalactin-1280.webp",
+            1280,
+            691
+        ]
+    ]
+}

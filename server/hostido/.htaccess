@@ -1,0 +1,20 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+RewriteRule ^portfolio/?$ https://abramowicz.dev/ [R=301,L]
+RewriteRule ^o-mnie(?:/index\.html|/)?$ https://abramowicz.dev/ [R=301,L]
+
+# Former pages lead to the corresponding sections of the landing page.
+RewriteRule ^realizacje(?:/(?:animalactin|brainwave|client-crm|great-evening|itcard|movie-app|planet-pay|safety-cloud-hub|sklep-notte|storvi))?(?:/index\.html|/)?$ https://abramowicz.dev/#portfolio [R=301,L,NE]
+RewriteRule ^(?:strony-internetowe|sklepy-internetowe|modernizacja-stron|opieka-wordpress|wspolpraca-z-agencjami)(?:/index\.html|/)?$ https://abramowicz.dev/#skills [R=301,L,NE]
+RewriteRule ^kontakt(?:/index\.html|/)?$ https://abramowicz.dev/#formularz [R=301,L,NE]
+RewriteRule ^polityka-prywatnosci(?:/index\.html|/)?$ https://abramowicz.dev/#informacja-o-danych [R=301,L,NE]
+
+# Redirect explicit index.html requests and keep Apache's internal directory index working.
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html(?:[?\s]) [NC]
+RewriteRule ^(.*/)?index\.html$ https://abramowicz.dev/$1 [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.abramowicz\.dev$ [NC]
+RewriteRule ^ https://abramowicz.dev%{REQUEST_URI} [R=301,L,NE]

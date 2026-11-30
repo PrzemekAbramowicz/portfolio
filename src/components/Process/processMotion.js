@@ -70,18 +70,18 @@ function pinProcess(section, stage, steps) {
     const spotlight = stage.querySelector('.process__spotlight');
     timeline.to(spotlight, { xPercent: 100, duration: timeline.duration(), ease: 'none' }, 0);
     // Keep the completed scene pinned for a final stretch of scrolling.
-    timeline.to({}, { duration: 1.55 });
+    timeline.to({}, { duration: 1.1 });
 
     ScrollTrigger.create({
         id: 'process-sequence',
         animation: timeline,
         trigger: section,
         start: 'top 88px',
-        end: () => `+=${gsap.utils.clamp(1950, 2600, Math.round(window.innerHeight * 2.5))}`,
+        end: () => `+=${gsap.utils.clamp(1250, 1900, Math.round(window.innerHeight * 1.85))}`,
         pin: stage,
         scrub: .55,
         anticipatePin: 1,
-        refreshPriority: -1,
+        refreshPriority: 1,
         onUpdate: finishRevealAtEnd,
     });
 }

@@ -5,14 +5,31 @@ declare(strict_types=1);
 use PHPMailer\PHPMailer\PHPMailer;
 
 const CONTACT_EMAIL = 'kontakt@abramowicz.dev';
-const ALLOWED_ORIGINS = ['https://abramowicz.dev', 'https://www.abramowicz.dev'];
+const ALLOWED_ORIGINS = ['https://abramowicz.dev', 'https://www.abramowicz.dev', 'https://przemekabramowicz.github.io'];
 
-function respond(int $status, bool $ok = false): never
+function respond(int $status, array $fields = []): never
 {
+    $ok = $status === 200;
     http_response_code($status);
-    header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
-    echo json_encode(['ok' => $ok]);
+    $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
+    if (str_contains($accept, 'text/html') && !str_contains($accept, 'application/json')) {
+        header('Content-Type: text/html; charset=utf-8');
+        header('X-Robots-Tag: noindex');
+        $title = $ok ? 'Zapytanie zostało przyjęte' : 'Nie udało się wysłać zapytania';
+        $message = match ($status) {
+            200 => 'Dziękuję. Odpowiem na podany adres e-mail.',
+            413, 422 => 'Sprawdź dane formularza i spróbuj ponownie.',
+            429 => 'Zbyt wiele prób. Poczekaj lub skontaktuj się e-mailem.',
+            default => 'Spróbuj ponownie lub skontaktuj się e-mailem.',
+        };
+        echo '<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            . "<title>{$title}</title><main><h1>{$title}</h1><p>{$message}</p>"
+            . '<p><a href="/#formularz">Wróć do kontaktu</a> · <a href="mailto:' . CONTACT_EMAIL . '">Napisz e-mailem</a></p></main></html>';
+    } else {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($fields ? ['ok' => $ok, 'fields' => $fields] : ['ok' => $ok]);
+    }
     exit;
 }
 
@@ -20,7 +37,7 @@ function postField(string $name): string
 {
     $value = $_POST[$name] ?? '';
     if (!is_string($value)) {
-        respond(422);
+        respond(422, [$name]);
     }
     return trim($value);
 }
@@ -65,18 +82,25 @@ function reserveSend(string $file, string $client): bool
     }
 }
 
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$allowedOrigin = in_array($origin, ALLOWED_ORIGINS, true);
+header('Vary: Origin');
+if ($allowedOrigin) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405);
 }
-if (!in_array($_SERVER['HTTP_ORIGIN'] ?? '', ALLOWED_ORIGINS, true)) {
+if (!$allowedOrigin) {
     respond(403);
 }
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 32768) {
     respond(413);
 }
 if (postField('_gotcha') !== '') {
-    respond(200, true);
+    respond(422);
 }
 
 $name = postField('name');
@@ -84,11 +108,15 @@ $phone = postField('phone');
 $email = postField('email');
 $message = postField('message');
 $digits = strlen(preg_replace('/\D/', '', $phone));
-if (!validText($name, 100) || !validText($message, 5000)
-    || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)
-    || ($phone !== '' && (strlen($phone) > 30 || preg_match('/\A\+?[0-9\s().-]+\z/', $phone) !== 1
-        || $digits < 7 || $digits > 15))) {
-    respond(422);
+$validation = [
+    'name' => validText($name, 100),
+    'phone' => $phone === '' || (strlen($phone) <= 30 && preg_match('/\A\+?[0-9\s().-]+\z/', $phone) === 1 && $digits >= 7 && $digits <= 15),
+    'email' => strlen($email) <= 254 && filter_var($email, FILTER_VALIDATE_EMAIL) !== false,
+    'message' => validText($message, 5000),
+];
+$invalidFields = array_keys(array_filter($validation, static fn(bool $valid): bool => !$valid));
+if ($invalidFields) {
+    respond(422, $invalidFields);
 }
 
 $privateDir = dirname(__DIR__) . '/portfolio-contact';
@@ -120,13 +148,16 @@ try {
     $mail->Password = $password;
     $mail->Timeout = 8;
     $mail->CharSet = PHPMailer::CHARSET_UTF8;
-    $mail->setFrom(CONTACT_EMAIL, 'Portfolio Abramowicz.dev');
+    $mail->setFrom(CONTACT_EMAIL, 'Abramowicz.dev');
     $mail->addAddress(CONTACT_EMAIL);
     $mail->addReplyTo($email);
-    $mail->Subject = 'Nowa wiadomość z portfolio';
-    $mail->Body = "Imię: {$name}\nE-mail: {$email}\nTelefon: {$phone}\n\n{$message}";
-    $mail->send();
-    respond(200, true);
+    $mail->Subject = 'Nowe zapytanie ze strony';
+    $phoneLine = $phone === '' ? '' : "Telefon: {$phone}\n";
+    $mail->Body = "Imię: {$name}\n{$phoneLine}E-mail: {$email}\n\n{$message}";
+    if (!$mail->send()) {
+        respond(502);
+    }
+    respond(200);
 } catch (Throwable $error) {
     error_log('Portfolio contact delivery failed: ' . get_class($error));
     respond(502);

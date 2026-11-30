@@ -1,0 +1,102 @@
+.site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--background-deep); }
+.site-header.is-scrolled {
+    background: #0c0e15ed;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 28px #0004;
+}
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.6rem; min-height: 4.6rem; padding-block: .7rem; }
+.logo-link { display: inline-flex; padding-block: .3rem; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font: 650 1rem var(--display-font); letter-spacing: -.055em; white-space: nowrap; }
+.brand__symbol { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid #c3afff60; border-radius: .5rem; background: #c3afff14; color: var(--accent); font: 700 1rem/1 monospace; letter-spacing: -.12em; }
+.brand__name > span { color: var(--accent); }
+.main-nav { width: 100%; }
+.main-nav ul, .site-footer ul { list-style: none; padding: 0; }
+.main-nav ul { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.35rem; margin-bottom: .7rem; }
+.main-nav li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color .2s, border-color .2s, background-color .2s;
+}
+.main-nav li a:is(:hover, :focus-visible, :active, [aria-current='location']) { color: var(--accent); }
+.nav-link-label { position: relative; }
+.nav-link-label::after {
+    position: absolute;
+    inset: auto 0 -.22em;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8b68ef, var(--accent-bright));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s ease-out;
+    content: '';
+}
+.main-nav li a:is(:hover, :focus-visible, :active, [aria-current='location']) .nav-link-label::after { transform: scaleX(1); }
+.main-nav .button-arrow { display: none; }
+.main-nav .nav-quote[aria-current='location'] { background: var(--accent-bright); border-color: var(--accent-bright); box-shadow: 0 0 0 3px #c3afff40; }
+.menu-toggle { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .45rem .7rem; border: 1px solid var(--control-line); border-radius: .35rem; background: transparent; font-weight: 650; }
+.menu-icon { display: block; width: 1rem; height: .75rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+
+.section-intro { display: grid; gap: .75rem; margin-bottom: clamp(1.2rem, 3vw, 2.2rem); }
+.section-intro__description { max-width: 41ch; color: var(--muted); }
+.section-intro h2 { font-size: clamp(2rem, 4.9vw, 4.3rem); letter-spacing: -.065em; }
+.section-intro em { color: var(--accent); font-style: normal; }
+
+.disclosure { border-bottom: 1px solid var(--line); }
+.disclosure > summary { display: flex; justify-content: space-between; align-items: center; gap: .65rem; min-height: 2.85rem; padding: .65rem .2rem; font-weight: 650; cursor: pointer; list-style: none; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::after { width: 1.1rem; flex: 0 0 1.1rem; color: var(--accent); text-align: center; content: '+' / ''; }
+.disclosure[open] > summary::after { content: '−' / ''; }
+.disclosure > :is(p, ul) { max-width: 63ch; margin-bottom: .7rem; color: var(--muted); }
+.disclosure > h3 { margin: .85rem 0 .4rem; }
+.faq-more > summary { color: var(--accent); }
+
+.site-footer { padding-top: clamp(1.6rem, 4vw, 2.75rem); border-top: 1px solid var(--line); background: var(--background-deep); }
+.site-footer a:hover { color: var(--accent-bright); }
+.footer-grid { display: grid; gap: 1rem 2rem; padding-bottom: 1.25rem; }
+.footer-grid .logo-link { margin-bottom: .35rem; }
+.footer-brand ul, .footer-links { display: flex; flex-wrap: wrap; column-gap: 1.15rem; }
+.site-footer li a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--muted); font-size: .9rem; }
+.footer-bottom { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: .65rem; border-top: 1px solid var(--line); color: var(--muted); }
+.footer-bottom small { font-size: .875rem; }
+.footer-links li:has(> [hidden]) { display: none; }
+
+@media (min-width: 680px) {
+    .section-intro { grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr); align-items: end; gap: 2rem; }
+    .section-intro > :only-child { grid-column: 1 / -1; }
+    .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; }
+    .footer-links { justify-content: flex-end; }
+}
+@media (min-width: 820px) {
+    .main-nav { display: flex; align-items: center; gap: clamp(1.4rem, 3.2vw, 3.2rem); width: auto; }
+    .main-nav ul { margin: 0; gap: clamp(1rem, 2.25vw, 2.1rem); }
+}
+@media (max-width: 819px) {
+    .js .header-inner:not([data-menu-ready]) .main-nav { display: none; }
+    .header-inner[data-menu-ready] { position: relative; }
+    .header-inner[data-menu-ready] .main-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .75rem; margin: 0 0 .5rem; }
+    .header-inner[data-menu-ready] .main-nav {
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100dvh - 5rem);
+        padding: .65rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 1px solid var(--line);
+        border-radius: 0 0 12px 12px;
+        background: var(--background-deep);
+        box-shadow: 0 12px 28px #0005;
+    }
+    .main-nav li a { justify-content: space-between; gap: .5rem; padding-inline: .65rem; border-radius: 6px; }
+    .main-nav li a:is(:hover, :focus-visible, :active, [aria-current='location']) { background-color: #c3afff13; }
+    .main-nav .button-arrow { display: inline-block; color: var(--accent); transition: transform .22s ease-out; }
+    .main-nav li a:is(:hover, :focus-visible, :active) .button-arrow { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .main-nav li a:is(:hover, :focus-visible, :active) .button-arrow { transform: none; }
+}

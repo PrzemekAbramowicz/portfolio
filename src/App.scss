@@ -1,11 +1,8 @@
-@use './assets/styles/Colors';
-@use './assets/styles/Reset';
-@use './assets/styles/Global';
-@use './components/Logo/Logo';
-@use './components/Header/Header';
+@use './assets/styles/fonts';
+@use './assets/styles/base';
+@use './assets/styles/layout';
 @use './components/Hero/Hero';
 @use './components/Portfolio/Portfolio';
-@use './components/Skills/Skills';
 @use './components/Process/Process';
-@use './components/Contact/Contact';
-@use './components/Footer/Footer';
+@use './assets/styles/home';
+@use './assets/styles/pages';
