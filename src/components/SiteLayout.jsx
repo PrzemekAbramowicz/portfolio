@@ -16,19 +16,21 @@ function Header() {
         <header className="site-header">
             <div className="shell header-inner">
                 <a className="logo-link" href={href()} aria-label="Abramowicz.dev, strona główna"><Logo /></a>
-                <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>
-                    <span className="menu-icon" aria-hidden="true" />Menu
+                <button className="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-menu" hidden>
+                    <span className="menu-icon" aria-hidden="true"><span /></span>
                 </button>
                 <nav className="main-nav" id="main-menu" aria-label="Nawigacja główna">
-                    <ul>
-                        {navItems.map(([label, id]) => <li key={id}>
-                            <a href={href(`/#${id}`)}>
-                                <span className="nav-link-label">{label}</span>
-                                <ButtonArrow />
-                            </a>
-                        </li>)}
-                    </ul>
-                    <QuoteLink placement="header" className="button nav-quote" />
+                    <div className="nav-content">
+                        <ul>
+                            {navItems.map(([label, id]) => <li key={id}>
+                                <a href={href(`/#${id}`)}>
+                                    <span className="nav-link-label">{label}</span>
+                                    <ButtonArrow />
+                                </a>
+                            </li>)}
+                        </ul>
+                        <QuoteLink placement="header" className="button nav-quote">Bezpłatna wycena <ButtonArrow /></QuoteLink>
+                    </div>
                 </nav>
             </div>
         </header>

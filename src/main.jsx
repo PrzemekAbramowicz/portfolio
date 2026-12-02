@@ -6,24 +6,34 @@ initAnalytics();
 
 const nav = document.querySelector('#main-menu');
 const menu = document.querySelector('.menu-toggle');
+const header = nav.closest('header');
+const homeLink = header.querySelector('.logo-link');
+const quoteLink = nav.querySelector('.nav-quote');
 const desktop = window.matchMedia('(min-width: 820px)');
+const pageContent = document.querySelectorAll('.skip-link, main, .site-footer');
 const form = document.querySelector('[data-contact-form]');
 const privacy = document.querySelector('[data-privacy]');
 const faq = document.querySelector('.faq-list');
+let menuOpen = false;
 let scrollTo;
 
 if (faq) initFaq(faq);
 
 function updateMenu(open = false) {
-    menu.setAttribute('aria-expanded', String(open));
-    nav.hidden = !desktop.matches && !open;
+    menuOpen = !desktop.matches && open;
     menu.hidden = desktop.matches;
+    menu.setAttribute('aria-expanded', String(menuOpen));
+    menu.setAttribute('aria-label', menuOpen ? 'Zamknij menu' : 'Otwórz menu');
+    if (!desktop.matches && !menuOpen && nav.contains(document.activeElement)) menu.focus({ preventScroll: true });
+    nav.inert = !desktop.matches && !menuOpen;
+    pageContent.forEach(element => { element.inert = menuOpen; });
+    document.documentElement.classList.toggle('has-open-menu', menuOpen);
+    header.toggleAttribute('data-lenis-prevent', menuOpen);
 }
 
 menu.parentElement.dataset.menuReady = '';
 updateMenu();
 
-const header = nav.closest('header');
 const sectionLinks = [...nav.querySelectorAll('a')]
     .map(link => ({ link, section: document.getElementById(link.hash.slice(1))?.closest('main > section') }))
     .filter(item => item.section);
@@ -58,27 +68,35 @@ navigationLayout.observe(header);
 navigationLayout.observe(document.querySelector('main'));
 
 desktop.addEventListener('change', () => {
-    const focusedInNav = nav.contains(document.activeElement);
     const focusedOnToggle = document.activeElement === menu;
     updateMenu();
-    if (!desktop.matches && focusedInNav) menu.focus({ preventScroll: true });
     if (desktop.matches && focusedOnToggle) nav.querySelector('a').focus({ preventScroll: true });
 });
-menu.addEventListener('click', () => updateMenu(menu.getAttribute('aria-expanded') === 'false'));
+menu.addEventListener('click', () => updateMenu(!menuOpen));
 document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
-    updateMenu();
-    menu.focus({ preventScroll: true });
+    if (!menuOpen) return;
+    if (event.key === 'Escape') {
+        updateMenu();
+        menu.focus({ preventScroll: true });
+    }
+    if (event.key !== 'Tab') return;
+    const first = event.shiftKey ? quoteLink : homeLink;
+    const last = event.shiftKey ? homeLink : quoteLink;
+    if (document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
 });
 document.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
     if (link.dataset.event) track(link.dataset.event, link.dataset.label);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
-        link.origin !== location.origin || link.pathname !== location.pathname || !link.hash || link.target || link.hasAttribute('download')) return;
+        link.target || link.hasAttribute('download')) return;
+    if (menuOpen && (nav.contains(link) || link === homeLink)) updateMenu();
+    if (link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
-    if (nav.contains(link) && !desktop.matches) updateMenu();
     if (privacy?.contains(target)) privacy.open = true;
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
