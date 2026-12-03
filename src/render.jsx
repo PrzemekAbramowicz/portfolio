@@ -21,7 +21,7 @@ function metadata(page, noindex) {
     const canonical = absolute(page.path);
     const validPage = page.kind !== 'notFound';
     const schema = validPage ? JSON.stringify(schemaFor(page, canonical, title)).replace(/</g, '\\u003c') : undefined;
-    const ogImage = absolute('/img/og-portfolio.jpg');
+    const ogImage = absolute('/img/og-portfolio.jpg?v=2');
 
     return renderToStaticMarkup(<>
         <title>{title}</title>
@@ -36,10 +36,12 @@ function metadata(page, noindex) {
             <meta property="og:title" content={title} />
             <meta property="og:description" content={page.description} />
             <meta property="og:image" content={ogImage} />
+            <meta property="og:image:type" content="image/jpeg" />
             <meta property="og:image:width" content="1200" />
             <meta property="og:image:height" content="630" />
             <meta property="og:image:alt" content="Przemysław Abramowicz. Strony, które robią wrażenie." />
             <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:image" content={ogImage} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
         </>}
     </>);
